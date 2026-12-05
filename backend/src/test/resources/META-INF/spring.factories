@@ -1,0 +1,2 @@
+# 上海如静知华信息科技有限公司 https://www.zhuatech.cn/
+org.springframework.test.context.ContextCustomizerFactory=cn.zhuatech.aftercare.MySqlTestContextFactory

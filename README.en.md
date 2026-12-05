@@ -1,0 +1,39 @@
+# ZhuaTech Aftercare Community
+
+[简体中文](README.md) · [English](README.en.md)
+
+Field service work orders, dispatch, parts inventory, and settlement. Maintained by [ZhuaTech](https://www.zhuatech.cn/en.html), Shanghai Rujing Zhihua Information Technology Co., Ltd.
+
+## What it does
+
+Contract entitlement, engineer dispatch and handover, part reservations and returns, inspected replenishment, approved reports, and settlement.
+
+Live WeChat payments are disabled by default. Kingdee requires independent configuration and validation; a channel receipt is not a payment.
+
+![Example application page](docs/images/06-dispatch.png)
+
+## Run locally
+
+Use Java 21, Maven 3.9+, and Node.js 22.12+ (Node 24 recommended). In the project root:
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
+mvn -f backend/pom.xml clean package
+node scripts/start-local.mjs
+```
+
+Open [the local app](http://127.0.0.1:18960/). On an empty local database, the launcher generates the initial password for `admin` in `var/local-credentials.json`. Keep this file private. The frontend uses JavaScript, React, Vite, and Fusion Next; the Java backend uses Spring Boot, Spring JDBC, and Flyway. H2 is used for local evaluation, with MySQL 8.4 as the external database option. See the [API notes](docs/API.md) and [example settings](.env.example).
+
+## License and commercial support
+
+This is a **source-available** edition for individual, non-commercial learning, research, and technical exchange, not an OSI-approved open-source license. Commercial use requires prior written authorization. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+For commercial licensing, enterprise customization, integration, implementation, or private deployment:
+
+- [ZhuaTech English website](https://www.zhuatech.cn/en.html)
+- [han@zhuatech.cn](mailto:han@zhuatech.cn)
+- [jack@zhuatech.cn](mailto:jack@zhuatech.cn)
+- [WhatsApp: +86 17521234993](https://wa.me/8617521234993)
+
+Copyright © 2026 Shanghai Rujing Zhihua Information Technology Co., Ltd.

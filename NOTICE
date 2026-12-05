@@ -1,0 +1,12 @@
+ZhuaTech Aftercare Community · 知华售后服务工单系统
+
+Copyright © 2026 上海如静知华信息科技有限公司
+Copyright © 2026 Shanghai Rujing Zhihua Information Technology Co., Ltd.
+https://www.zhuatech.cn/
+
+Project code is covered by LICENSE. Third-party components retain their original licenses.
+The vendored Alibaba Cloud Wind theme notice and license are in frontend/src/vendor/.
+For separately bundled icons and fonts, consult the notices in frontend/src/vendor/ and frontend/public/fonts/.
+Third-party dependencies are identified in frontend/package-lock.json and backend/pom.xml.
+
+Commercial licensing and customization: https://www.zhuatech.cn/en.html

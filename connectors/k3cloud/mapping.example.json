@@ -1,0 +1,20 @@
+{
+  "source":"training-k3cloud",
+  "organization":7,
+  "forms":{
+    "projects":{
+      "formId":"EXAMPLE_Project",
+      "revisionType":"positiveInteger",
+      "auditMap":{"C":"ACTIVE","A":"DISABLED","B":"DISABLED","D":"DISABLED"},
+      "statusMap":{"A":"ACTIVE","B":"DISABLED"},
+      "fields":{"id":"FID","organization":"FUseOrgId.FOrgID","revision":"FExampleVersion","audit":"FDocumentStatus","status":"FForbidStatus","title":"FName","customer":"FExampleCustomer","contact":"FExampleContact"}
+    },
+    "contracts":{
+      "formId":"EXAMPLE_Contract",
+      "revisionType":"positiveInteger",
+      "auditMap":{"C":"ACTIVE","A":"DISABLED","B":"DISABLED","D":"DISABLED"},
+      "statusMap":{"A":"ACTIVE","B":"DISABLED"},
+      "fields":{"id":"FID","organization":"FUseOrgId.FOrgID","revision":"FExampleVersion","audit":"FDocumentStatus","status":"FForbidStatus","title":"FName","project":"FExampleProjectId.FID","startDate":"FExampleStart","endDate":"FExampleEnd","maxServices":"FExampleCount","serviceScope":"FExampleScope"}
+    }
+  }
+}
