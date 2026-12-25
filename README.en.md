@@ -4,6 +4,10 @@
 
 Field service work orders, dispatch, parts inventory, and settlement. Maintained by [ZhuaTech](https://www.zhuatech.cn/en.html), Shanghai Rujing Zhihua Information Technology Co., Ltd.
 
+## Service parts reconciliation
+
+Open `/handover.html` and load the example to inspect the field contract. The self-contained browser utility accepts a UTF-8 JSON array (1 MiB, 500 rows), filters exceptions and exports CSV. No API, persistence or operational side effects. Use authorized, de-identified input. Test with `node --test test/handover.test.mjs`.
+
 ## What it does
 
 Contract entitlement, engineer dispatch and handover, part reservations and returns, inspected replenishment, approved reports, and settlement.

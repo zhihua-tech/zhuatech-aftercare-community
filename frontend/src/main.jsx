@@ -1340,6 +1340,7 @@ function App() {
         </div>
       </aside>
       <main className="workspace">
+      <div style={{marginBottom:12,fontSize:13}}><a href="/handover.html" target="_blank" rel="noopener noreferrer">工单备件核销核对</a></div>
         <Breadcrumb className="breadcrumb" aria-label="当前位置">
           <Breadcrumb.Item link="#dashboard">服务控制台</Breadcrumb.Item>
           <Breadcrumb.Item>
