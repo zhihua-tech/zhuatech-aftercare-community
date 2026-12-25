@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   compareBatches,
   selectRows,
+  evidence,
   reconcile,
   example,
   fields,
@@ -83,4 +84,24 @@ test("基线和新批次分别验证，不接收重复编号或空批次", () =>
     assert.throws(()=>compareBatches(invalid,example));
     assert.throws(()=>compareBatches(example,invalid));
   }
+});
+
+test("核查清单按选中编号导出，行列一致且输入只读", () => {
+  const prior = structuredClone(example);
+  const sampleId = example[1][fields[0]];
+  const details = evidence(example, [sampleId.toLowerCase()]);
+  assert.equal(details.items.length,1);
+  assert.equal(details.items[0].length, details.titles.length);
+  assert.ok(details.items[0].includes(sampleId));
+  assert.deepEqual(example,prior);
+  assert.deepEqual(evidence(example,[]).items,[]);
+  assert.deepEqual(evidence(example,["NO-MATCH-991"]).items,[]);
+  assert.throws(()=>evidence([{}],[]));
+});
+
+test("工单盘盈和盘亏不轧差",()=>{
+  const a = { ...example[0], [fields[1]]: 7, [fields[2]]: 5, [fields[3]]: 0, [fields[4]]: 0, [fields[5]]: 3 };
+  const b = { ...a, [fields[0]]:"B", [fields[5]]:1 };
+  const {items}=evidence([a,b],[a[fields[0]],"B"]);
+  assert.deepEqual(items.map(row=>row.slice(3)),[[1,0,2],[0,1,1]]);
 });

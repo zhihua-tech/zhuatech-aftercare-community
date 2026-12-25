@@ -169,6 +169,25 @@ export function selectRows(rows, scope, query, group) {
   );
 }
 
+/** 上海如静知华信息科技有限公司 · https://www.zhuatech.cn/ 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+export function evidence(records, ids) {
+  reconcile(records);
+  const selected = new Set(ids.map(normalize));
+  const titles = ["工单行号", "账面在手件", "实盘件", "盘盈件", "盘亏件", "待核实归还件"];
+  const items = [];
+  const append = (values, ...owners) => {
+    if (owners.some(id => selected.has(normalize(id)))) items.push(values);
+  };
+  if (!selected.size) return { titles, items };
+  for (const record of records) {
+    const [id, a, b, c, d, e] = fields.map(k => record[k]);
+    const open = a - b - c - d;
+    const diff = e - open;
+    append([id, open, e, Math.max(diff, 0), Math.max(-diff, 0), Math.min(open, e)], id);
+  }
+  return { titles, items };
+}
+
 if (typeof document !== "undefined") {
   const $ = (name) => document.getElementById(name);
   const batch = $("batch"),
@@ -183,7 +202,7 @@ if (typeof document !== "undefined") {
     version++;
     state = selection = checked = null;
     $('pin').disabled = true;
-    $('export').disabled = true;
+    $('export').disabled = $('details-csv').disabled = true;
     $('change').replaceChildren();
     $('lookup').value = '';
     $('summary').textContent = '';
@@ -206,6 +225,8 @@ if (typeof document !== "undefined") {
       }),
     );
     $("export").disabled = !selection.length;
+    $("details-csv").disabled = !selection.some(row => row[1] !== "本期缺失");
+    $("details-csv").title = "仅含匹配筛选的本期记录；缺失行请看交接明细";
     $("summary").textContent =
       state.summary + " · 当前显示 " + selection.length + " 条";
     output.hidden = false;
@@ -293,18 +314,32 @@ if (typeof document !== "undefined") {
       feedback.textContent = e.message;
     }
   };
+  $("details-csv").onclick = () => {
+    if (!selection?.length || !checked) return;
+    const batchIds = selection.filter(r => r[1] !== "本期缺失").map(r => r[0]);
+    const { titles, items } = evidence(checked, batchIds);
+    if (!items.length) {
+      feedback.textContent = "当前筛选内无可导出的核查明细。";
+      return;
+    }
+    saveSheet(csv([titles, ...items]), "aftercare-community-evidence.csv");
+    feedback.textContent = "已生成本期核查明细 " + items.length + " 行。";
+  };
   $("export").onclick = () => {
     if (!selection?.length) return;
     const titles = Array.from(document.querySelectorAll('thead th:not([hidden])'), item => item.textContent);
     const body = csv([titles, ...selection]);
+    saveSheet(body, baseline ? "handover-review.csv" : "handover.csv");
+  };
+  function saveSheet(body, name) {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(
       new Blob([body], { type: "text/csv;charset=utf-8" }),
     );
-    a.download = baseline ? "handover-review.csv" : "handover.csv";
+    a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-  };
+  }
   window.addEventListener("pagehide", () => {
     $("clear").click();
   });

@@ -50,8 +50,10 @@
             <option value="all">全部记录</option>
             <option value="risk">仅需关注</option></select
           ><button id="export">导出当前 CSV</button>
+          <button id="details-csv" disabled>导出备件盘差核对清单 CSV</button>
         </div>
         <p id="summary" role="status"></p>
+        <p class="evidence-note">工单行、账面结余、实际盘点、盘差及待退件数。正负盘差分列，跨单不抵销。仅按本期筛选导出，不含缺失行。</p>
         <p id="empty" hidden>没有匹配的记录，请调整筛选条件。</p>
         <article>
           <table>
